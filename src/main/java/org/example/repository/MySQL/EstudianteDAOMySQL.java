@@ -6,9 +6,9 @@ import org.example.DAO.EstudianteDAO;
 import org.example.dto.EstudianteDTO;
 import org.example.entities.Ciudad;
 import org.example.entities.Estudiante;
-import org.example.utils.Genero;
 
 import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
 
 
 public class EstudianteDAOMySQL implements EstudianteDAO {
@@ -25,9 +25,32 @@ public class EstudianteDAOMySQL implements EstudianteDAO {
     }
 
 
+    public Estudiante getEstudianteByDni(int dni){
+        EntityManager em = this.em;
+        EntityTransaction et = em.getTransaction();
+
+        try {
+            Estudiante estudiante = em.find(Estudiante.class, dni);
+            return estudiante;
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Estudiante no encontrado", e);
+        }
+    }
+
     @Override
     public void addEstudiante(Estudiante estudiante) {
-        //Completar
+        EntityManager em = this.em;
+        EntityTransaction et = em.getTransaction();
+        try {
+            et.begin();
+            em.persist(estudiante);
+            et.commit();
+        } catch (Exception e) {
+            if (et.isActive()) {
+                et.rollback();
+            }
+            throw new RuntimeException("Error al dar de alta al estudiante", e);
+        }
     }
 
     @Override
@@ -45,7 +68,7 @@ public class EstudianteDAOMySQL implements EstudianteDAO {
     }
 
     @Override
-    public List<EstudianteDTO> getEstudiantesByGenero(Genero genero) {
+    public List<EstudianteDTO> getEstudiantesByGenero(String genero) {
         return null;
         //Devolver lista de EstudianteDTO
     }

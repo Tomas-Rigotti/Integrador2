@@ -3,10 +3,14 @@ package org.example.DAO;
 import org.example.dto.EstudianteDTO;
 import org.example.entities.Ciudad;
 import org.example.entities.Estudiante;
-import org.example.utils.Genero;
+
 import java.util.*;
 
 public interface EstudianteDAO {
+
+    //Get byDni
+    Estudiante getEstudianteByDni(int dni);
+
     //Dar de alta un estudiante
     void addEstudiante(Estudiante estudiante);
 
@@ -17,7 +21,7 @@ public interface EstudianteDAO {
     EstudianteDTO getEstudianteByLibreta(int numLibreta);
 
     //Recuperar estudiantes por genero, ver si esta bien mandar el genero
-    List<EstudianteDTO> getEstudiantesByGenero(Genero genero);
+    List<EstudianteDTO> getEstudiantesByGenero(String genero);
 
     //Recuperar estudiantes por ciudad, ver si esta bien mandar la ciudad asi
     List<EstudianteDTO> getEstudiantesByCiudad(Ciudad ciudad);

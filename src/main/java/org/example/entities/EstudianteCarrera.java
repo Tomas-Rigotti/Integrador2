@@ -1,8 +1,7 @@
 package org.example.entities;
 
 import lombok.*;
-import org.example.utils.Genero;
-import java.util.*;
+
 import jakarta.persistence.*;
 
 @Getter

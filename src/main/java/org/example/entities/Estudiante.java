@@ -1,8 +1,7 @@
 package org.example.entities;
 
 import lombok.*;
-import org.example.utils.Genero;
-import java.util.*;
+
 import jakarta.persistence.*;
 
 //import javax.persistence.*;
@@ -13,7 +12,7 @@ import jakarta.persistence.*;
 @ToString
 @NoArgsConstructor
 
-//Queries con nombre propio
+/*Queries con nombre propio
 @NamedQuery(
         name = "Estudiante.GetEstudiantes",
         query = "SELECT e FROM Estudiante e"
@@ -22,7 +21,7 @@ import jakarta.persistence.*;
 @NamedQuery(
         name = "Estudiante.GetEstudiantesOrderByEdad",
         query = "SELECT e FROM Estudiante e ORDER BY e.edad ASC"
-)
+)*/
 
 @Entity
 @Table(name = "estudiantes")
@@ -41,8 +40,7 @@ public class Estudiante {
     private int edad;
 
     @Column
-    @Enumerated(EnumType.STRING)
-    private Genero genero; //Masculino, Femenino, Otro
+    private String genero;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Ciudad ciudad;
@@ -58,7 +56,7 @@ public class Estudiante {
     private boolean graduado = false;*/
 
 
-    public Estudiante(int dni, String nombre, String apellido, int edad, Genero genero, Ciudad ciudad, int LU) {
+    public Estudiante(int dni, String nombre, String apellido, int edad, String genero, Ciudad ciudad, int LU) {
         this.dni = dni;
         this.nombre = nombre;
         this.apellido = apellido;

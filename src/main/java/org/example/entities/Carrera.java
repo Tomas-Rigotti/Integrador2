@@ -15,7 +15,6 @@ import java.util.List;
 public class Carrera {
     @Id
     @Column(name = "id_carrera")
-    // No va porque ya me dan IDs @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idCarrera;
 
     @Column(name = "carrera", nullable = false)
