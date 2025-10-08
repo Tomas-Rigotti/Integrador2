@@ -1,7 +1,5 @@
 package org.example.service;
 
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import org.example.DAO.CarreraDAO;
 import org.example.DAO.EstudianteDAO;
 import org.example.DAO.InscripcionDAO;
@@ -10,9 +8,6 @@ import org.example.entities.Carrera;
 import org.example.entities.Estudiante;
 import org.example.entities.Inscripcion;
 import org.example.repository.AbstractDAOFactory;
-import org.example.repository.MySQL.CarreraDAOMySQL;
-import org.example.repository.MySQL.EstudianteDAOMySQL;
-import org.example.repository.MySQL.InscripcionDAOMySQL;
 import java.time.LocalDate;
 
 public class InscripcionService {
@@ -28,7 +23,7 @@ public class InscripcionService {
         this.inscripcionDAO = factory.getInscripcionDAO();
     }
 
-    public InscripcionDTO matricularEstudiante(int dni, int id_carrera) {
+    public void matricularEstudiante(int dni, int id_carrera) {
         Estudiante estudiante = this.estudianteDAO.getEstudianteByDni(dni);
         Carrera carrera = this.carreraDAO.getCarreraById(id_carrera);
 
@@ -43,7 +38,7 @@ public class InscripcionService {
 
         this.inscripcionDAO.guardar(nuevaInscripcion);
 
-        return mapToDTO(nuevaInscripcion);
+        mapToDTO(nuevaInscripcion);
     }
 
 

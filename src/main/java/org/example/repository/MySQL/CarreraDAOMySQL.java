@@ -1,10 +1,8 @@
 package org.example.repository.MySQL;
 
 import org.example.DAO.CarreraDAO;
-import org.example.dto.CarreraDTO;
+import org.example.dto.CarreraInscriptosDTO;
 import org.example.entities.Carrera;
-import org.example.entities.Estudiante;
-
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 import java.util.List;
@@ -20,10 +18,22 @@ public class CarreraDAOMySQL implements CarreraDAO {
     public static CarreraDAOMySQL getInstance(EntityManager em) {
         return instance == null ? instance = new CarreraDAOMySQL(em) : instance;
     }
+
     @Override
-    public List<CarreraDTO> getCarrerasByInscriptos() {
-        //Devolver lista de CarreraDTO
-        return null;
+    public List<CarreraInscriptosDTO> getCarrerasByInscriptos() {
+        String jpql = "SELECT NEW org.example.dto.CarreraInscriptosDTO(i.carrera.nombreCarrera, COUNT(i)) " +
+                "FROM Inscripcion i " +
+                "GROUP BY i.carrera.nombreCarrera " +
+                "ORDER BY COUNT(i) DESC";
+
+        try {
+            List<CarreraInscriptosDTO> resultados = this.em.createQuery(jpql, CarreraInscriptosDTO.class)
+                    .getResultList();
+            return resultados;
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error al obtener carreras por inscriptos.", e);
+        }
     }
 
     @Override

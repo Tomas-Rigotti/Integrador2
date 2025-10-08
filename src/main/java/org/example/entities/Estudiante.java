@@ -1,27 +1,12 @@
 package org.example.entities;
 
 import lombok.*;
-
 import jakarta.persistence.*;
-
-//import javax.persistence.*;
-
 
 @Getter
 @Setter
 @ToString
 @NoArgsConstructor
-
-/*Queries con nombre propio
-@NamedQuery(
-        name = "Estudiante.GetEstudiantes",
-        query = "SELECT e FROM Estudiante e"
-)
-
-@NamedQuery(
-        name = "Estudiante.GetEstudiantesOrderByEdad",
-        query = "SELECT e FROM Estudiante e ORDER BY e.edad ASC"
-)*/
 
 @Entity
 @Table(name = "estudiantes")

@@ -45,12 +45,12 @@ public class Inscripcion {
     @Column
     private boolean graduado;
 
-    public Inscripcion(Estudiante estudiante, Carrera carrera, LocalDate fechaInscripcion, LocalDate fechaGraduacion, boolean graduado) {
+    public Inscripcion(Estudiante estudiante, Carrera carrera, /*LocalDate fechaInscripcion, LocalDate fechaGraduacion,*/ boolean graduado) {
         this.estudiante = estudiante;
         this.carrera = carrera;
         this.antiguedad = 0;
-        this.fechaInscripcion = fechaInscripcion;
-        this.fechaGraduacion = fechaGraduacion;
+        this.fechaInscripcion = LocalDate.now();
+        this.fechaGraduacion = null;
         this.graduado = false;
     }
 }

@@ -15,14 +15,14 @@ public interface EstudianteDAO {
     void addEstudiante(Estudiante estudiante);
 
     //Recuperar todos los estudiantes segun ordenamiento simple
-    List<EstudianteDTO> GetEstudiantesOrderByEdad();
+    List<Estudiante> getEstudiantesOrderByEdad();
 
     //Recuperar estudiantes por numero de libreta
-    EstudianteDTO getEstudianteByLibreta(int numLibreta);
+    Estudiante getEstudianteByLibreta(int numLibreta);
 
-    //Recuperar estudiantes por genero, ver si esta bien mandar el genero
-    List<EstudianteDTO> getEstudiantesByGenero(String genero);
+    //Recuperar estudiantes por genero
+    List<Estudiante> getEstudiantesByGenero(String genero);
 
-    //Recuperar estudiantes por ciudad, ver si esta bien mandar la ciudad asi
-    List<EstudianteDTO> getEstudiantesByCiudad(Ciudad ciudad);
+    /*Recuperar estudiantes por ciudad
+    List<EstudianteDTO> getEstudiantesByCiudad(Ciudad ciudad);*/
 }

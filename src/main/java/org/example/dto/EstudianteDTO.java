@@ -9,9 +9,9 @@ import org.example.entities.Ciudad;
 @NoArgsConstructor
 
 public class EstudianteDTO {
-    private String nombre;
-    private String apellido;
+    private int dni;
+    private String nombreCompleto;
     private int edad;
     private String genero;
-    private Ciudad ciudad;
+    private String ciudad;
 }

@@ -3,10 +3,7 @@ package org.example.repository.MySQL;
 import java.util.*;
 
 import org.example.DAO.EstudianteDAO;
-import org.example.dto.EstudianteDTO;
-import org.example.entities.Ciudad;
 import org.example.entities.Estudiante;
-
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
 
@@ -14,9 +11,9 @@ import javax.persistence.EntityTransaction;
 public class EstudianteDAOMySQL implements EstudianteDAO {
 
     private static volatile EstudianteDAOMySQL instance;
-    private javax.persistence.EntityManager em;
+    private EntityManager em;
 
-    private EstudianteDAOMySQL(javax.persistence.EntityManager em) {
+    private EstudianteDAOMySQL(EntityManager em) {
         this.em = em;
     }
 
@@ -27,14 +24,9 @@ public class EstudianteDAOMySQL implements EstudianteDAO {
 
     public Estudiante getEstudianteByDni(int dni){
         EntityManager em = this.em;
-        EntityTransaction et = em.getTransaction();
 
-        try {
-            Estudiante estudiante = em.find(Estudiante.class, dni);
-            return estudiante;
-        } catch (RuntimeException e) {
-            throw new RuntimeException("Estudiante no encontrado", e);
-        }
+        Estudiante estudiante = em.find(Estudiante.class, dni);
+        return estudiante;
     }
 
     @Override
@@ -54,28 +46,50 @@ public class EstudianteDAOMySQL implements EstudianteDAO {
     }
 
     @Override
-    public List<EstudianteDTO> GetEstudiantesOrderByEdad() {
-        /*Aca estoy usando la named query, pero hay que ver que la query retorne EstudianteDTO y no Estudiante
-        return em.createNamedQuery("Estudiante.GetEstudiantesOrderByEdad", Estudiante.class)
-                .getResultList();*/
-        return null;
+    public List<Estudiante> getEstudiantesOrderByEdad() {
+        String jpql = "SELECT e FROM Estudiante e ORDER BY e.edad ASC";
+
+        try {
+            List<Estudiante> estudiantes = this.em.createQuery(jpql, Estudiante.class)
+                    .getResultList();
+            return estudiantes;
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error al obtener la lista de estudiantes por edad.", e);
+        }
     }
 
     @Override
-    public EstudianteDTO getEstudianteByLibreta(int numLibreta) {
-        return null;
-        //Devolver EstudianteDTO
+    public Estudiante getEstudianteByLibreta(int numLibreta) {
+        EntityManager em = this.em;
+
+        String jpql = "SELECT e FROM Estudiante e WHERE e.LU = :numLibreta";
+
+        try {
+            Estudiante estudiante = this.em.createQuery(jpql, Estudiante.class).
+                    setParameter("numLibreta", numLibreta).getSingleResult();
+            return estudiante;
+        }catch (Exception e){
+            throw new RuntimeException("Error al obtener el estudiante con ese numero de libreta", e);
+        }
     }
 
     @Override
-    public List<EstudianteDTO> getEstudiantesByGenero(String genero) {
-        return null;
-        //Devolver lista de EstudianteDTO
+    public List<Estudiante> getEstudiantesByGenero(String genero) {
+        String jpql = "SELECT e FROM Estudiante e WHERE e.genero =  :genero";
+
+        try {
+            List<Estudiante> estudiantes = this.em.createQuery(jpql, Estudiante.class)
+                    .setParameter("genero", genero).getResultList();
+            return estudiantes;
+        } catch (Exception e) {
+            throw new RuntimeException("Error al obtener la lista de estudiantes por género.", e);
+        }
     }
 
-    @Override
+    /*@Override
     public List<EstudianteDTO> getEstudiantesByCiudad(Ciudad ciudad) {
         return null;
-        //Devolver lista de EstudianteDTO
-    }
+        Devolver lista de EstudianteDTO
+    }*/
 }

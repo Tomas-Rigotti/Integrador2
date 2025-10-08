@@ -1,0 +1,40 @@
+package org.example.repository.MySQL;
+
+
+import org.example.DAO.CiudadDAO;
+import org.example.entities.Ciudad;
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+
+public class CiudadDAOMySQL implements CiudadDAO {
+    private EntityManager em;
+    private static volatile CiudadDAOMySQL instance;
+
+    public CiudadDAOMySQL(EntityManager em) {
+        this.em = em;
+    }
+
+    public static CiudadDAOMySQL getInstance(EntityManager em) {
+        return instance == null ? instance = new CiudadDAOMySQL(em) : instance;
+    }
+
+    @Override
+    public Ciudad getCiudadById(int id) {
+        return this.em.find(Ciudad.class, id);
+    }
+
+    @Override
+    public void addCiudad(Ciudad ciudad) {
+        EntityTransaction et = this.em.getTransaction();
+        try {
+            et.begin();
+            this.em.persist(ciudad);
+            et.commit();
+        } catch (Exception e) {
+            if (et != null && et.isActive()) {
+                et.rollback();
+            }
+            throw new RuntimeException("Error al dar de alta la ciudad: " + ciudad.getNombreCiudad(), e);
+        }
+    }
+}
