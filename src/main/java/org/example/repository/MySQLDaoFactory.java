@@ -46,4 +46,9 @@ public class MySQLDaoFactory extends AbstractDAOFactory{
     public CiudadDAO getCiudadDAO() {
         return CiudadDAOMySQL.getInstance(this.em);
     }
+
+    @Override
+    public EstudianteCarreraDAO getEstudianteCarreraDAO() {
+        return EstudianteCarreraDAOMySQL.getInstance(this.em);
+    }
 }

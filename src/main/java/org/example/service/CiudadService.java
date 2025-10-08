@@ -26,4 +26,12 @@ public class CiudadService {
         Ciudad ciudad = this.ciudadDAO.getCiudadById(id);
         return ciudad;
     }
+
+    public Ciudad getCiudadByNombre(String nombreCiudad) {
+        
+        if (nombreCiudad == null || nombreCiudad.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre de la ciudad no puede ser vacío.");
+        }
+        return this.ciudadDAO.getCiudadByNombre(nombreCiudad);
+    }
 }

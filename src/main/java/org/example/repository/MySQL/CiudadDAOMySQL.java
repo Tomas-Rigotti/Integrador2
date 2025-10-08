@@ -24,6 +24,20 @@ public class CiudadDAOMySQL implements CiudadDAO {
     }
 
     @Override
+    public Ciudad getCiudadByNombre(String nombreCiudad) {
+        String jpql = "SELECT c FROM Ciudad c WHERE c.nombreCiudad = :nombre";
+        try {
+            return this.em.createQuery(jpql, Ciudad.class)
+                    .setParameter("nombre", nombreCiudad)
+                    .getSingleResult();
+        } catch (javax.persistence.NoResultException e) {
+            return null;
+        } catch (Exception e) {
+            throw new RuntimeException("Error al buscar ciudad por nombre", e);
+        }
+    }
+
+    @Override
     public void addCiudad(Ciudad ciudad) {
         EntityTransaction et = this.em.getTransaction();
         try {

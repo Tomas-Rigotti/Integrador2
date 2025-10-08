@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 @Setter
 @ToString
 @NoArgsConstructor
+@AllArgsConstructor
 
 
 @Entity

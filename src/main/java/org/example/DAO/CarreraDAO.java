@@ -11,4 +11,7 @@ public interface CarreraDAO {
 
     //Find carreraById
     Carrera getCarreraById(int id_carrera);
+
+    //Agregar Carrera
+    void addCarrera(Carrera carrera);
 }

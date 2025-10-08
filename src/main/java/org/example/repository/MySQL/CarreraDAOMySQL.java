@@ -48,6 +48,21 @@ public class CarreraDAOMySQL implements CarreraDAO {
             throw new RuntimeException("Carrera no encontrada", e);
         }
     }
+
+    @Override
+    public void addCarrera(Carrera carrera) {
+        EntityTransaction et = this.em.getTransaction();
+        try {
+            et.begin();
+            this.em.persist(carrera);
+            et.commit();
+        } catch (Exception e) {
+            if (et != null && et.isActive()) {
+                et.rollback();
+            }
+            throw new RuntimeException("Error al dar de alta la carrera: " + carrera.getNombreCarrera(), e);
+        }
+    }
 }
 
 

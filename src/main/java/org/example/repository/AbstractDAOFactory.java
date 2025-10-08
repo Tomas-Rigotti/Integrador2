@@ -1,9 +1,6 @@
 package org.example.repository;
 
-import org.example.DAO.CarreraDAO;
-import org.example.DAO.CiudadDAO;
-import org.example.DAO.EstudianteDAO;
-import org.example.DAO.InscripcionDAO;
+import org.example.DAO.*;
 
 public abstract class AbstractDAOFactory {
     public static final int MYSQL_JPA_FACTORY = 1;
@@ -12,6 +9,7 @@ public abstract class AbstractDAOFactory {
     public abstract InscripcionDAO getInscripcionDAO();
     public abstract CarreraDAO getCarreraDAO();
     public abstract CiudadDAO getCiudadDAO();
+    public abstract EstudianteCarreraDAO getEstudianteCarreraDAO();
 
     public static AbstractDAOFactory getDAOFactory(int factoryType) {
         switch (factoryType) {
