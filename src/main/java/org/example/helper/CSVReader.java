@@ -17,22 +17,20 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.Date;
 
-
-//Falta
 public class CSVReader {
     private EntityManager em;
-    private CarreraDAOMySQL cr;
-    private EstudianteDAOMySQL er;
-    private EstudianteDAOMySQL ecr;
     private final CiudadService ciudadService;
     private final EstudianteCarreraService ecService;
-    public CSVReader(EntityManager em, CarreraDAOMySQL cr, EstudianteDAOMySQL ecr, EstudianteDAOMySQL er, CiudadService ciudadService, EstudianteCarreraService ecService) {
+    private final EstudianteService estudianteService;
+    private final CarreraService carreraService;
+
+    public CSVReader(EntityManager em, CiudadService ciudadService,
+                     EstudianteCarreraService ecService, EstudianteService estudianteService,CarreraService carreraService) {
         this.em = em;
-        this.cr = cr;
-        this.er = er;
-        this.ecr = ecr;
         this.ciudadService = ciudadService;
         this.ecService = ecService;
+        this.estudianteService = estudianteService;
+        this.carreraService = carreraService;
     }
 
     private Iterable<CSVRecord> getData(String archivo) throws IOException {
@@ -82,7 +80,7 @@ public class CSVReader {
                         int edad = Integer.parseInt(edadString);
                         int dni = Integer.parseInt(dniString);
                         Estudiante estudiante = new Estudiante(dni, nombre, apellido, edad, genero, ciudadEntity, LU);
-                        er.addEstudiante(estudiante);
+                        estudianteService.addEstudiante(estudiante);
                     } catch (NumberFormatException e) {
                         System.err.println("Error de formato en datos de dirección: " + e.getMessage());
                     }
@@ -102,7 +100,7 @@ public class CSVReader {
                         int id_carrera = Integer.parseInt(id_carreraString);
                         int duracion = Integer.parseInt(duracionString);
                         Carrera carrera = new Carrera(id_carrera, nombre, duracion);
-                        cr.addCarrera(carrera);
+                        carreraService.addCarrera(carrera);
                     } catch (NumberFormatException e) {
                         System.err.println("Error de formato en datos de dirección: " + e.getMessage());
                     }
@@ -111,7 +109,66 @@ public class CSVReader {
         }
     }
     private void insertMatriculas() throws IOException {
-        for(CSVRecord row : getData("estudianteCarrera.csv")) {
+
+        // Define el formato del CSV (con separador punto y coma y cabecera)
+        CSVFormat csvFormat = CSVFormat.Builder.create()
+                .setDelimiter(';')
+                .setHeader() // Asume que la primera fila es el encabezado
+                .setSkipHeaderRecord(true)
+                .build();
+
+        int filasProcesadas = 0;
+        int filasIgnoradas = 0;
+
+        try (Reader reader = new FileReader("estudianteCarrera.csv");
+             CSVParser csvParser = new CSVParser(reader, csvFormat)) {
+
+            System.out.println("\n--- Iniciando carga de inscripciones (EstudianteCarrera) ---");
+
+            for (CSVRecord row : csvParser) {
+                try {
+
+                    int id = Integer.parseInt(row.get("id"));
+                    int dni = Integer.parseInt(row.get("id_estudiante"));
+                    int idCarrera = Integer.parseInt(row.get("id_carrera"));
+                    int anioInscripcion = Integer.parseInt(row.get("inscripcion"));
+
+                    String anioFinStr = row.get("graduacion");
+                    int anioGraduacion = anioFinStr.isEmpty() ? 0 : Integer.parseInt(anioFinStr);
+
+                    int antiguedad = Integer.parseInt(row.get("antiguedad"));
+
+                    estudianteService.getEstudianteByDni(dni);
+                    carreraService.getCarreraById(idCarrera);
+
+                    EstudianteCarrera estudianteCarrera = new EstudianteCarrera(
+                            id,
+                            dni,
+                            idCarrera,
+                            anioInscripcion,
+                            anioGraduacion,
+                            antiguedad
+                    );
+
+                    ecService.addEstudianteCarrera(estudianteCarrera);
+                    filasProcesadas++;
+
+                } catch (NumberFormatException e) {
+                    System.err.println("Fila " + row.getRecordNumber() + " ignorada: Error de formato en un campo numérico. " + e.getMessage());
+                    filasIgnoradas++;
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Fila " + row.getRecordNumber() + " ignorada: Error de entidad no encontrada. " + e.getMessage());
+                    filasIgnoradas++;
+                } catch (RuntimeException e) {
+                    System.err.println("Fila " + row.getRecordNumber() + " ignorada: Error de persistencia. " + e.getMessage());
+                    filasIgnoradas++;
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error al leer el archivo CSV: " + e.getMessage());
+        }
+    }
+        /*for(CSVRecord row : getData("estudianteCarrera.csv")) {
             //id,id_estudiante,id_carrera,inscripcion,graduacion,antiguedad
             if(row.size() >= 6) {
                 String idString = row.get(0);
@@ -140,6 +197,5 @@ public class CSVReader {
                     }
                 }
             }
-        }
+        }*/
     }
-}

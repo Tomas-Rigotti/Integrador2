@@ -8,7 +8,7 @@ import jakarta.persistence.*;
 @Setter
 @ToString
 @NoArgsConstructor
-@AllArgsConstructor
+//@AllArgsConstructor
 
 
 @Entity
@@ -31,4 +31,14 @@ public class EstudianteCarrera {
 
     @Column(name = "antiguedad")
     private int antiguedad;
+
+    public EstudianteCarrera(int id, int id_estudiante, int id_carrera, int inscripcion, int graduacion, int antiguedad){
+        this.id = id;
+        this.id_estudiante = id_estudiante;
+        this.id_carrera = id_carrera;
+        this.inscripcion = inscripcion;
+        this.graduacion = graduacion;
+        this.antiguedad = antiguedad;
+    }
+
 }

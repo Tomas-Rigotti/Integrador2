@@ -82,6 +82,21 @@ public class EstudianteService {
         return dtos;
     }
 
+    public Estudiante getEstudianteByDni(int dni) {
+        if (dni <= 0) {
+            throw new IllegalArgumentException("El DNI debe ser un número positivo.");
+        }
+
+        Estudiante estudiante = this.estudianteDAO.getEstudianteByDni(dni);
+
+        if (estudiante == null) {
+            // Lanza una excepción clara para que el código de carga del CSV pueda ignorar la fila.
+            throw new IllegalArgumentException("Estudiante con DNI " + dni + " no encontrado en la base de datos.");
+        }
+
+        return estudiante;
+    }
+
     private EstudianteDTO mapToDTO(Estudiante estudiante) {
         EstudianteDTO dto = new EstudianteDTO();
 

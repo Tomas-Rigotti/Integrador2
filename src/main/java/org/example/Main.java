@@ -1,14 +1,16 @@
 package org.example;
 
 import org.example.dto.CarreraInscriptosDTO;
+import org.example.dto.CarreraReporteAnualDTO;
 import org.example.dto.EstudianteDTO;
+import org.example.dto.ReporteDTO;
 import org.example.entities.Ciudad;
 import org.example.entities.Estudiante;
-import org.example.service.CarreraService;
-import org.example.service.CiudadService;
-import org.example.service.EstudianteService;
-import org.example.service.InscripcionService;
+import org.example.factory.JPAUtil;
+import org.example.helper.CSVReader;
+import org.example.service.*;
 
+import javax.persistence.EntityManager;
 import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -19,8 +21,24 @@ public class Main {
         CarreraService carreraService = new CarreraService();
         InscripcionService inscripcionService = new InscripcionService();
         CiudadService ciudadService = new CiudadService();
+        EstudianteCarreraService estudianteCarreraService = new EstudianteCarreraService();
+        EntityManager em = JPAUtil.getEntityManager();
+
+        //Inicio el CSVReader
+        CSVReader lectorCSV = new CSVReader(em,ciudadService,estudianteCarreraService,estudianteService,carreraService);
+
+        //Intento la carga de datos
+        try {
+            lectorCSV.populateDB();
+            System.out.println("Carga de datos desde CSV completada.");
+        } catch (Exception e) {
+            System.err.println("¡Error CRÍTICO durante la carga de la base de datos!");
+            e.printStackTrace();
+        }
 
         try {
+
+
             //2A) Dar de alta un estudiante
 
             //2A.1) Creo la ciudad
@@ -69,6 +87,24 @@ public class Main {
             System.out.println("\n- Estudiantes de Carrera " + idCarreraFiltro + " que viven en " + ciudadFiltro + ": -");
             estudiantesPorCarreraYCiudad.forEach(e -> System.out.println(e.getNombreCompleto() + " - " + e.getCiudad()));
 
+
+            //3)Generar un reporte de las carreras, que para cada carrera incluya información de los
+            //inscriptos y egresados por año. Se deben ordenar las carreras alfabéticamente, y presentar
+            //los años de manera cronológica.
+
+            List<ReporteDTO> reporteAcademico = carreraService.generarReporteAcademico();
+
+            System.out.println("\n- Reporte de inscriptos y egresados por anio: ");
+
+            for (ReporteDTO carreraDTO : reporteAcademico) {
+                System.out.println("\nCARRERA: " + carreraDTO.getNombreCarrera());
+                for (CarreraReporteAnualDTO anualDTO : carreraDTO.getReporteAnual()) {
+                    System.out.printf("  - Año %d: Inscriptos: %d, Egresados: %d%n",
+                            anualDTO.getAnio(),
+                            anualDTO.getTotalInscriptos(),
+                            anualDTO.getTotalEgresados());
+                }
+            }
 
         } catch (RuntimeException e) {
             System.err.println(e.getMessage());

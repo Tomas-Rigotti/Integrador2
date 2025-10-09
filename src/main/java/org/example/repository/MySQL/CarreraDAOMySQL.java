@@ -63,6 +63,22 @@ public class CarreraDAOMySQL implements CarreraDAO {
             throw new RuntimeException("Error al dar de alta la carrera: " + carrera.getNombreCarrera(), e);
         }
     }
+
+    @Override
+    public List<Object[]> getReporteInscritosEgresados() {
+        String jpql =
+                "SELECT " +
+                        "c.nombreCarrera, " +
+                        "ec.inscripcion AS anio, " +
+                        "COUNT(ec) AS totalInscriptos, " +
+                        "SUM(CASE WHEN ec.graduacion > 0 THEN 1 ELSE 0 END) AS totalEgresados " +
+                        "FROM EstudianteCarrera ec " +
+                        "JOIN Carrera c ON ec.id_carrera = c.id " +
+                        "GROUP BY c.nombreCarrera, ec.inscripcion " +
+                        "ORDER BY c.nombreCarrera ASC, ec.inscripcion ASC";
+
+        return em.createQuery(jpql, Object[].class).getResultList();
+    }
 }
 
 

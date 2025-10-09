@@ -14,4 +14,6 @@ public interface CarreraDAO {
 
     //Agregar Carrera
     void addCarrera(Carrera carrera);
+
+    List<Object[]> getReporteInscritosEgresados();
 }
